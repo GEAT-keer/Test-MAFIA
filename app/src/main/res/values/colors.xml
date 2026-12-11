@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="obsidian">#0E0E12</color>
+    <color name="mafia_card">#1A1619</color>
+    <color name="dark_surface">#16161C</color>
+    <color name="outline_dark">#2E262B</color>
+    <color name="mafia_gold">#D4AF37</color>
+    <color name="burgundy">#6E1E2A</color>
+    <color name="silk_ivory">#F5EFE6</color>
+    <color name="muted_text">#A39B9E</color>
+    <color name="success_green">#4CAF50</color>
+    <color name="black">#000000</color>
+    <color name="subtitle_gray">#B8B8C2</color>
+    <color name="card_bg">#141418</color>
+    <color name="card_hint_color">#C4C4CE</color>
+    <color name="placeholder_gray">#9E9EA8</color>
+    <color name="button_burgundy">#6E1B24</color>
+</resources>

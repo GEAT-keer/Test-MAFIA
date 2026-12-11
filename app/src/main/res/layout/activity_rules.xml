@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootRulesLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0E0F12">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#0E0F12"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationIcon="?attr/homeAsUpIndicator"
+            app:navigationIconTint="#F3F4F6"
+            app:title="Роли и правила"
+            app:titleTextColor="#F3F4F6" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:id="@+id/contentContainer"
+            style="@style/Widget.Mafia.ScreenContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Карточка: Основные правила игры -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#17191F"
+                app:cardCornerRadius="16dp"
+                app:strokeColor="#73E5B94C"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        style="@style/Widget.Mafia.SectionTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="ОСНОВНЫЕ ПРАВИЛА И ХОД ИГРЫ"
+                        android:textColor="#E5B94C" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:lineSpacingExtra="4dp"
+                        android:text="• Фаза Ночи: Город засыпает. Мафия и Дон выбирают жертву, Доктор лечит пациента, Комиссар проверяет подозреваемого.\n\n• Фаза Дня: Город просыпается, объявляются итоги ночи. Начинается свободное обсуждение и аргументация.\n\n• Суд и голосование: Город открывает голосование за исключение подозреваемого из партии.\n\n• Условия победы: Мирные жители побеждают, если устранены все члены мафии. Мафия побеждает, когда их число сравнивается с числом мирных жителей."
+                        android:textColor="#C4C4CE"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/Widget.Mafia.SectionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="РОЛИ В ПАРТИИ (НАЖМИТЕ ДЛЯ РАСКРЫТИЯ)"
+                android:textColor="#E5B94C" />
+
+            <!-- Контейнер для аккордеона ролей -->
+            <LinearLayout
+                android:id="@+id/rolesAccordionContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

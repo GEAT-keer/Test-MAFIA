@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">M A F I A</string>
+    <string name="brand_title">M A F I A</string>
+    <string name="brand_tagline">НЕ ДОВЕРЯЙ НИКОМУ</string>
+    <string name="drawer_open">Открыть меню</string>
+    <string name="drawer_close">Закрыть меню</string>
+    <string name="style_format">Стиль: %1$s</string>
+    <string name="status_online_format">В сети • Игрок #%1$s</string>
+    <string name="status_network_error_format">Ошибка сети: %1$s</string>
+    <string name="players_count_format">Игроки: %1$d/%2$d</string>
+    <string name="role_games_format">%1$d игр</string>
+    <string name="match_summary_format">Партий: %1$d • Побед: %2$d • Поражений: %3$d • Ничьих: %4$d</string>
+    <string name="alive_players_format">Живых игроков: %1$d</string>
+    <string name="studio_title">PACIFIC ATELIER</string>
+    <string name="app_icon_desc">Иконка приложения</string>
+    <string name="registration_subtitle">НЕ ДОВЕРЯЙ НИКОМУ</string>
+    <string name="registration_card_title">РЕГИСТРАЦИЯ</string>
+    <string name="registration_card_hint">Придумайте псевдоним: </string>
+    <string name="nickname_hint">Ваш псевдоним</string>
+    <string name="remember_me">Запомнить меня</string>
+    <string name="login_button">Войти</string>
+    <string name="error_empty_nickname">Введите псевдоним</string>
+    <string name="studio_logo_desc">Логотип студии</string>
+    <string name="about_app">О приложении</string>
+    <string name="about_app_message">Разработка студии %1$s.</string>
+    <string name="start_game_button">Начать игру</string>
+    <string name="create_room_button">Создать комнату</string>
+    <string name="join_room_button">Войти в комнату</string>
+    <string name="user_avatar_desc">Аватар игрока</string>
+    <string name="default_player_name">Игрок</string>
+    <string name="status_online">В сети</string>
+    <string name="status_offline">Не в сети</string>
+    <string name="player_tag_format">Игрок #%1$s</string>
+    <string name="room_code_hint">Код комнаты</string>
+</resources>

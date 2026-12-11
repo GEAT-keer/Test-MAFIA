@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_friends"
+        android:icon="@drawable/ic_nav_friends"
+        android:title="Друзья"
+        app:iconTint="@color/mafia_gold"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_clubs"
+        android:icon="@drawable/ic_nav_clubs"
+        android:title="Сообщества"
+        app:iconTint="@color/mafia_gold"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_notifications"
+        android:icon="@drawable/ic_nav_notifications"
+        android:title="Уведомления"
+        app:iconTint="@color/mafia_gold"
+        app:showAsAction="always" />
+</menu>

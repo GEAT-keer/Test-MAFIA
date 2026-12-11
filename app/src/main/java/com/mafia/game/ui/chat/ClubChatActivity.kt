@@ -1,0 +1,108 @@
+package com.mafia.game.ui.chat
+
+import android.os.Bundle
+import android.provider.Settings
+import android.widget.EditText
+import android.widget.Toast
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.button.MaterialButton
+import com.google.firebase.database.ValueEventListener
+import com.mafia.game.R
+import com.mafia.game.data.repository.ChatRepository
+import com.mafia.game.data.repository.ClubsRepository
+import com.mafia.game.data.repository.ProfileRepository
+import com.mafia.game.ui.base.BaseActivity
+
+class ClubChatActivity : BaseActivity() {
+
+    private lateinit var rvChatMessages: RecyclerView
+    private lateinit var etMessageInput: EditText
+    private lateinit var btnSend: MaterialButton
+
+    private var chatListener: ValueEventListener? = null
+    private var targetKey: String = ""
+    private var senderId: String = ""
+    private var senderName: String = ""
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_club_chat)
+
+        applySymmetricInsets(
+            rootView = findViewById(R.id.rootClubChatLayout),
+            topBarView = findViewById(R.id.appBarLayout),
+            contentView = findViewById(R.id.contentContainer)
+        )
+
+        val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
+        setSupportActionBar(toolbar)
+        toolbar.setNavigationOnClickListener { finish() }
+
+        val activeClub = ClubsRepository.getActiveClub()
+        if (activeClub == null) {
+            Toast.makeText(this, "Вы не состоите в сообществе", Toast.LENGTH_SHORT).show()
+            finish()
+            return
+        }
+
+        toolbar.title = "Чат: ${activeClub.name}"
+        targetKey = "CLUB_${activeClub.code}"
+        senderId = Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID) ?: "guest"
+        senderName = ProfileRepository.loadProfile(this).nickname.ifBlank { "Игрок" }
+
+        rvChatMessages = findViewById(R.id.rvChatMessages)
+        etMessageInput = findViewById(R.id.etMessageInput)
+        btnSend = findViewById(R.id.btnSend)
+
+        val layoutManager = LinearLayoutManager(this).apply {
+            stackFromEnd = true
+        }
+        rvChatMessages.layoutManager = layoutManager
+
+        btnSend.setOnClickListener {
+            val text = etMessageInput.text?.toString().orEmpty()
+            if (text.isBlank()) return@setOnClickListener
+
+            ChatRepository.sendMessage(
+                targetKey = targetKey,
+                senderId = senderId,
+                senderName = senderName,
+                text = text
+            ) { result ->
+                runOnUiThread {
+                    result.onSuccess {
+                        etMessageInput.text?.clear()
+                    }.onFailure { err ->
+                        Toast.makeText(this, err.message ?: "Ошибка отправки", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+        }
+
+        chatListener = ChatRepository.observeChat(
+            targetKey = targetKey,
+            onMessagesChanged = { list ->
+                runOnUiThread {
+                    rvChatMessages.adapter = ChatAdapter(senderId, list)
+                    if (list.isNotEmpty()) {
+                        rvChatMessages.scrollToPosition(list.size - 1)
+                    }
+                }
+            },
+            onError = { err ->
+                runOnUiThread {
+                    Toast.makeText(this, err, Toast.LENGTH_SHORT).show()
+                }
+            }
+        )
+    }
+
+    override fun onDestroy() {
+        chatListener?.let {
+            ChatRepository.removeChatListener(targetKey, it)
+        }
+        super.onDestroy()
+    }
+}

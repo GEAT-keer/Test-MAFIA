@@ -1,0 +1,17 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.MafiaGame" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/burgundy</item>
+        <item name="colorPrimaryContainer">@color/burgundy</item>
+        <item name="colorSecondary">@color/mafia_gold</item>
+        <item name="colorSecondaryContainer">#1E212B</item>
+        <item name="colorSurface">#0E0F12</item>
+        <item name="colorSurfaceVariant">#17191F</item>
+        <item name="colorOnSurface">#F3F4F6</item>
+        <item name="colorOnSurfaceVariant">#C4C4CE</item>
+        <item name="colorOutline">#2B2F3A</item>
+        <item name="colorOutlineVariant">#73E5B94C</item>
+        <item name="android:windowBackground">#0E0F12</item>
+        <item name="android:statusBarColor">#0E0F12</item>
+        <item name="android:navigationBarColor">#0E0F12</item>
+    </style>
+</resources>
