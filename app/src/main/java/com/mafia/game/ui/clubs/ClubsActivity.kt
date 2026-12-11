@@ -4,11 +4,11 @@ import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.View
-import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
@@ -18,8 +18,10 @@ import com.google.android.material.chip.ChipGroup
 import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.slider.Slider
 import com.google.android.material.textfield.TextInputEditText
+import com.google.firebase.database.ValueEventListener
 import com.mafia.game.R
 import com.mafia.game.data.repository.ClubsRepository
+import com.mafia.game.data.repository.MafiaClub
 import com.mafia.game.ui.base.BaseActivity
 import java.util.Calendar
 import java.util.Locale
@@ -51,6 +53,12 @@ class ClubsActivity : BaseActivity() {
 
     private var selectedDateText: String = ""
     private var selectedTimeText: String = "20:30"
+    private var activeClubListener: ValueEventListener? = null
+    private var observedCode: String? = null
+    private var currentActiveClub: MafiaClub? = null
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var resetCreateButtonRunnable: Runnable? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -70,6 +78,57 @@ class ClubsActivity : BaseActivity() {
         bindViews()
         setupListeners()
         renderAll()
+        syncActiveClubListener()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        renderAll()
+        syncActiveClubListener()
+    }
+
+    override fun onDestroy() {
+        resetCreateButtonRunnable?.let { mainHandler.removeCallbacks(it) }
+        observedCode?.let { code ->
+            activeClubListener?.let { ClubsRepository.removeClubListener(code, it) }
+        }
+        activeClubListener = null
+        super.onDestroy()
+    }
+
+    private fun syncActiveClubListener() {
+        val code = currentActiveClub?.code
+            ?: ClubsRepository.getActiveClub()?.code
+            ?: ClubsRepository.getSavedActiveClubCode(this)
+
+        if (code == observedCode && activeClubListener != null) return
+
+        observedCode?.let { prevCode ->
+            activeClubListener?.let { ClubsRepository.removeClubListener(prevCode, it) }
+        }
+        activeClubListener = null
+        observedCode = code
+
+        if (!code.isNullOrBlank()) {
+            val uid = ClubsRepository.resolvePlayerUid(this)
+            activeClubListener = ClubsRepository.observeClub(
+                code = code,
+                currentUid = uid,
+                onUpdate = { updated ->
+                    runOnUiThread {
+                        if (updated != null) {
+                            currentActiveClub = updated
+                            renderAll(updated)
+                        }
+                    }
+                },
+                onError = { err ->
+                    runOnUiThread {
+                        Toast.makeText(this, err, Toast.LENGTH_SHORT).show()
+                    }
+                }
+            )
+        }
     }
 
     private fun initDefaultDate() {
@@ -138,19 +197,35 @@ class ClubsActivity : BaseActivity() {
 
         findViewById<MaterialButton>(R.id.btnJoinClub).setOnClickListener {
             val code = etJoinClubCode.text?.toString().orEmpty()
-            ClubsRepository.joinClubByCode(code)
-                .onSuccess { club ->
-                    etJoinClubCode.text?.clear()
-                    renderAll()
-                    Toast.makeText(this, "Вы вступили в «${club.name}»", Toast.LENGTH_SHORT).show()
+            ClubsRepository.joinClubByCode(this, code) { result ->
+                runOnUiThread {
+                    result.onSuccess { club ->
+                        currentActiveClub = club
+                        etJoinClubCode.text?.clear()
+                        etJoinClubCode.error = null
+                        renderAll(club)
+                        syncActiveClubListener()
+                        Toast.makeText(this, "Вы вступили в «${club.name}»", Toast.LENGTH_SHORT).show()
+                    }.onFailure { err ->
+                        val msg = err.message ?: "Ошибка входа в сообщество"
+                        etJoinClubCode.error = msg
+                        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+                    }
                 }
-                .onFailure { err ->
-                    etJoinClubCode.error = err.message
-                }
+            }
         }
 
-        findViewById<MaterialButton>(R.id.btnCreateClub).setOnClickListener {
-            val name = etClubName.text?.toString().orEmpty()
+        val btnCreateClub = findViewById<MaterialButton>(R.id.btnCreateClub)
+        btnCreateClub.setOnClickListener {
+            val name = etClubName.text?.toString().orEmpty().trim()
+            if (name.length < 3) {
+                val msg = "Название клуба — минимум 3 символа"
+                etClubName.error = msg
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            etClubName.error = null
+
             val motto = etClubMotto.text?.toString().orEmpty()
             val emblem = when (chipGroupEmblem.checkedChipId) {
                 R.id.chipEmblemRing -> "Перстень Клуба"
@@ -166,7 +241,16 @@ class ClubsActivity : BaseActivity() {
             val autoSplit = switchAutoSplit.isChecked
             val preferredTableSize = if (maxMembers >= 16) 12 else 8
 
+            btnCreateClub.isEnabled = false
+            resetCreateButtonRunnable?.let { mainHandler.removeCallbacks(it) }
+            val fallbackRunnable = Runnable {
+                btnCreateClub.isEnabled = true
+            }
+            resetCreateButtonRunnable = fallbackRunnable
+            mainHandler.postDelayed(fallbackRunnable, 3500L)
+
             ClubsRepository.createClub(
+                context = this,
                 name = name,
                 motto = motto,
                 emblemTitle = emblem,
@@ -174,18 +258,36 @@ class ClubsActivity : BaseActivity() {
                 maxMembers = maxMembers,
                 autoSplitTables = autoSplit,
                 preferredTableSize = preferredTableSize
-            ).onSuccess { club ->
-                etClubName.text?.clear()
-                etClubMotto.text?.clear()
-                copyCodeToClipboard(club.code)
-                renderAll()
-                Toast.makeText(
-                    this,
-                    "Клуб «${club.name}» создан! Код ${club.code} скопирован",
-                    Toast.LENGTH_LONG
-                ).show()
-            }.onFailure { err ->
-                etClubName.error = err.message
+            ) { result ->
+                runOnUiThread {
+                    resetCreateButtonRunnable?.let { mainHandler.removeCallbacks(it) }
+                    btnCreateClub.isEnabled = true
+                    result.onSuccess { club ->
+                        currentActiveClub = club
+                        etClubName.text?.clear()
+                        etClubMotto.text?.clear()
+                        etClubName.error = null
+                        copyCodeToClipboard(club.code)
+
+                        groupCreateClubForm.visibility = View.GONE
+                        groupJoinClubForm.visibility = View.GONE
+                        groupClubSelection.visibility = View.GONE
+                        groupActiveClubCard.visibility = View.VISIBLE
+
+                        renderAll(club)
+                        syncActiveClubListener()
+
+                        Toast.makeText(
+                            this,
+                            "Клуб «${club.name}» создан! Код ${club.code} скопирован",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }.onFailure { err ->
+                        val msg = err.message ?: "Не удалось создать сообщество"
+                        etClubName.error = msg
+                        Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
+                    }
+                }
             }
         }
 
@@ -229,26 +331,42 @@ class ClubsActivity : BaseActivity() {
         }
 
         findViewById<MaterialButton>(R.id.btnNotifyClubGame).setOnClickListener {
-            val active = ClubsRepository.getActiveClub() ?: return@setOnClickListener
+            val active = currentActiveClub ?: ClubsRepository.getActiveClub() ?: return@setOnClickListener
             val note = etEventNote.text?.toString().orEmpty()
             ClubsRepository.scheduleGameEvent(
                 clubCode = active.code,
                 dateText = selectedDateText,
                 timeText = selectedTimeText,
                 note = note
-            ).onSuccess {
-                etEventNote.text?.clear()
-                renderAll()
-                Toast.makeText(
-                    this,
-                    "Игра назначена на $selectedDateText в $selectedTimeText — уведомление добавлено",
-                    Toast.LENGTH_LONG
-                ).show()
+            ) { res ->
+                runOnUiThread {
+                    res.onSuccess { updated ->
+                        currentActiveClub = updated
+                        etEventNote.text?.clear()
+                        renderAll(updated)
+                        Toast.makeText(
+                            this,
+                            "Игра назначена на $selectedDateText в $selectedTimeText — уведомление добавлено",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }.onFailure { err ->
+                        Toast.makeText(this, err.message ?: "Ошибка расписания", Toast.LENGTH_SHORT).show()
+                    }
+                }
             }
         }
 
         findViewById<MaterialButton>(R.id.btnOpenClubDetails).setOnClickListener {
-            startActivity(Intent(this, ClubDetailsActivity::class.java))
+            val activeCode = currentActiveClub?.code
+                ?: ClubsRepository.getActiveClub()?.code
+                ?: ClubsRepository.getSavedActiveClubCode(this)
+
+            val intent = Intent(this, ClubDetailsActivity::class.java).apply {
+                if (!activeCode.isNullOrBlank()) {
+                    putExtra(ClubDetailsActivity.EXTRA_CLUB_CODE, activeCode)
+                }
+            }
+            startActivity(intent)
         }
 
         findViewById<MaterialButton>(R.id.btnLeaveClub).setOnClickListener {
@@ -256,30 +374,38 @@ class ClubsActivity : BaseActivity() {
                 .setTitle("Выход из сообщества")
                 .setMessage("Вы уверены, что хотите выйти из текущего клуба? Вы освободите слот участника.")
                 .setPositiveButton("Выйти") { _, _ ->
-                    ClubsRepository.leaveActiveClub()
-                    renderAll()
-                    Toast.makeText(this, "Вы покинули сообщество", Toast.LENGTH_SHORT).show()
+                    ClubsRepository.leaveActiveClub(this) {
+                        runOnUiThread {
+                            currentActiveClub = null
+                            observedCode = null
+                            syncActiveClubListener()
+                            renderAll()
+                            Toast.makeText(this, "Вы покинули сообщество", Toast.LENGTH_SHORT).show()
+                        }
+                    }
                 }
                 .setNegativeButton("Отмена", null)
                 .show()
         }
     }
 
-    private fun renderAll() {
+    private fun renderAll(forcedClub: MafiaClub? = null) {
         btnPickDate.text = selectedDateText
         btnPickTime.text = selectedTimeText
 
-        val active = ClubsRepository.getActiveClub()
+        val active = forcedClub ?: currentActiveClub ?: ClubsRepository.getActiveClub()
         if (active != null) {
+            currentActiveClub = active
             groupClubSelection.visibility = View.GONE
             groupCreateClubForm.visibility = View.GONE
             groupJoinClubForm.visibility = View.GONE
             groupActiveClubCard.visibility = View.VISIBLE
 
+            val realCount = active.members.size.coerceAtLeast(1)
             tvActiveClubTitle.text = active.name
             val roleLabel = if (active.isOwner) "Глава клуба" else "Участник"
             tvActiveClubMeta.text =
-                "Код: ${active.code} · ${active.currentMembers}/${active.maxMembers} чел. · ${active.emblemTitle} · $roleLabel"
+                "Код: ${active.code} · $realCount/${active.maxMembers} чел. · ${active.emblemTitle} · $roleLabel"
             tvActiveClubMotto.text = "«${active.motto}» · Атмосфера: ${active.vibeTitle}"
             tvActiveClubTables.text = ClubsRepository.tablesSummary(active)
 

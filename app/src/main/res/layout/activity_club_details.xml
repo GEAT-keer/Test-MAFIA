@@ -17,6 +17,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
+            android:background="#0E0F12"
             app:navigationIcon="?attr/homeAsUpIndicator"
             app:navigationIconTint="#F3F4F6"
             app:title="Детали сообщества"
@@ -42,7 +43,7 @@
                 android:layout_height="wrap_content"
                 app:cardBackgroundColor="#17191F"
                 app:cardCornerRadius="16dp"
-                app:strokeColor="#73E5B94C"
+                app:strokeColor="#262A34"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -65,13 +66,15 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:textColor="#E5B94C"
-                        android:textSize="13sp" />
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvClubMotto"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
+                        android:lineSpacingExtra="2dp"
                         android:textColor="#C4C4CE"
                         android:textSize="13sp" />
 
@@ -86,14 +89,15 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnQuickAddCommunity"
                         android:layout_width="match_parent"
-                        android:layout_height="46dp"
-                        android:layout_marginTop="12dp"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="14dp"
+                        android:letterSpacing="0.06"
                         android:text="Добавить из сообщества"
                         android:textAllCaps="true"
                         android:textColor="#0E0F12"
                         android:textSize="12sp"
                         android:textStyle="bold"
-                        app:backgroundTint="@color/mafia_gold"
+                        app:backgroundTint="#E5B94C"
                         app:cornerRadius="12dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -101,19 +105,22 @@
             <!-- Раздел 1: Участники и состав столов -->
             <TextView
                 style="@style/Widget.Mafia.SectionTitle"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="16dp"
+                android:letterSpacing="0.06"
                 android:text="УЧАСТНИКИ И СОСТАВ СТОЛОВ"
-                android:textColor="#E5B94C" />
+                android:textColor="#9CA3AF"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 app:cardBackgroundColor="#17191F"
                 app:cardCornerRadius="16dp"
-                app:strokeColor="#2B2F3A"
+                app:strokeColor="#262A34"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -121,25 +128,28 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="14dp" />
+                    android:padding="12dp" />
             </com.google.android.material.card.MaterialCardView>
 
             <!-- Раздел 2: Рейтинг участников -->
             <TextView
                 style="@style/Widget.Mafia.SectionTitle"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="16dp"
+                android:letterSpacing="0.06"
                 android:text="РЕЙТИНГ КЛУБА"
-                android:textColor="#E5B94C" />
+                android:textColor="#9CA3AF"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 app:cardBackgroundColor="#17191F"
                 app:cardCornerRadius="16dp"
-                app:strokeColor="#2B2F3A"
+                app:strokeColor="#262A34"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -147,25 +157,28 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="14dp" />
+                    android:padding="12dp" />
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Раздел 3: Статистика и игры -->
+            <!-- Раздел 3: Статистика и календарь сборов -->
             <TextView
                 style="@style/Widget.Mafia.SectionTitle"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="16dp"
+                android:letterSpacing="0.06"
                 android:text="СТАТИСТИКА И КАЛЕНДАРЬ СБОРОВ"
-                android:textColor="#E5B94C" />
+                android:textColor="#9CA3AF"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 app:cardBackgroundColor="#17191F"
                 app:cardCornerRadius="16dp"
-                app:strokeColor="#2B2F3A"
+                app:strokeColor="#262A34"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -179,6 +192,7 @@
                         android:id="@+id/tvClubStatsSummary"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:lineSpacingExtra="2dp"
                         android:textColor="#F3F4F6"
                         android:textSize="13sp" />
 
@@ -187,6 +201,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
+                        android:lineSpacingExtra="2dp"
                         android:textColor="#E5B94C"
                         android:textSize="13sp"
                         android:textStyle="bold" />

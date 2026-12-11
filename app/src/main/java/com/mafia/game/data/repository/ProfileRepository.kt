@@ -11,6 +11,7 @@ object ProfileRepository {
 
     private const val PREFS_NAME = "mafia_user_profile_prefs"
     private const val KEY_IS_REGISTERED = "is_registered"
+    private const val KEY_REMEMBER_ME = "remember_me"
     private const val KEY_NICKNAME = "nickname"
     private const val KEY_PLAY_STYLE = "play_style"
     private const val KEY_WINS = "wins"
@@ -24,6 +25,16 @@ object ProfileRepository {
     private const val KEY_ROLES_JSON = "role_counts_json"
     private const val KEY_ROLE_STATS_DETAILED_JSON = "role_stats_detailed_json"
     private const val KEY_RECORDED_MATCHES = "recorded_matches"
+
+    fun isRememberMeEnabled(context: Context): Boolean {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        return prefs.getBoolean(KEY_REMEMBER_ME, true)
+    }
+
+    fun setRememberMeEnabled(context: Context, enabled: Boolean) {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        prefs.edit().putBoolean(KEY_REMEMBER_ME, enabled).apply()
+    }
 
     fun loadProfile(context: Context): UserProfile {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)

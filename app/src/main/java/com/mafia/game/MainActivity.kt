@@ -56,8 +56,13 @@ class MainActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
 
         val profile = ProfileRepository.loadProfile(this)
+        val openedFromRegistration = intent.getBooleanExtra(
+            RegistrationActivity.EXTRA_FROM_REGISTRATION,
+            false
+        )
+        val shouldAutoEnter = ProfileRepository.isRememberMeEnabled(this) || openedFromRegistration
 
-        if (!profile.isRegistered || profile.nickname.isBlank()) {
+        if (!profile.isRegistered || profile.nickname.isBlank() || !shouldAutoEnter) {
             startActivity(Intent(this, RegistrationActivity::class.java))
             finish()
             return
@@ -84,6 +89,7 @@ class MainActivity : BaseActivity() {
             )
         }
 
+        resolveActiveUid()
         setupToolbarAndDrawer()
         setupSeatSelector()
         setupBackNavigation()
@@ -97,11 +103,11 @@ class MainActivity : BaseActivity() {
         AvatarStorage.applyTo(binding.ivUserAvatar, R.drawable.icon_mafia_game)
         super.onResume()
         gameScreenOpened = false
+        resolveActiveUid()
         bindProfileHeader()
         updateOnlineIndicator(isPlayerOnline)
         binding.navView.setCheckedItem(selectedDrawerId)
 
-        // Check active club for quick add button visibility
         val activeClub = ClubsRepository.getActiveClub()
         if (activeClub != null) {
             binding.btnQuickAddCommunity.visibility = View.VISIBLE
@@ -244,7 +250,8 @@ class MainActivity : BaseActivity() {
         )
 
         val displayNick = profile.nickname.ifBlank { passedNick.orEmpty() }
-        val playerTag = buildPlayerTag(currentUid, displayNick)
+        val activeUid = resolveActiveUid()
+        val playerTag = buildPlayerTag(activeUid, displayNick)
 
         MafiaMotion.bindLogoBreathing(binding.ivUserAvatar)
 

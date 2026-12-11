@@ -49,8 +49,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:cardBackgroundColor="#17191F"
-                    app:cardCornerRadius="16dp"
-                    app:strokeColor="#73E5B94C"
+                    app:cardCornerRadius="18dp"
+                    app:strokeColor="#80E5B94C"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -65,7 +65,7 @@
                             android:gravity="center"
                             android:letterSpacing="0.12"
                             android:text="КЛУБЫ СИНДИКАТА"
-                            android:textColor="#E5B94C"
+                            android:textColor="@color/mafia_gold"
                             android:textSize="18sp"
                             android:textStyle="bold" />
 
@@ -74,6 +74,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:gravity="center"
+                            android:lineSpacingExtra="2dp"
                             android:text="Вы ещё не состоите в сообществе. Создайте свой синдикат или вступите по коду приглашения (лимит: 1 активный клуб на игрока)."
                             android:textColor="#C4C4CE"
                             android:textSize="13sp" />
@@ -120,8 +121,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:cardBackgroundColor="#17191F"
-                    app:cardCornerRadius="16dp"
-                    app:strokeColor="#73E5B94C"
+                    app:cardCornerRadius="18dp"
+                    app:strokeColor="#80E5B94C"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -152,6 +153,7 @@
                             app:boxCornerRadiusTopEnd="12dp"
                             app:boxCornerRadiusTopStart="12dp"
                             app:boxStrokeColor="#4A4228"
+                            app:errorEnabled="true"
                             app:hintTextColor="#9CA3AF">
 
                             <com.google.android.material.textfield.TextInputEditText
@@ -374,8 +376,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:cardBackgroundColor="#17191F"
-                    app:cardCornerRadius="16dp"
-                    app:strokeColor="#73E5B94C"
+                    app:cardCornerRadius="18dp"
+                    app:strokeColor="#80E5B94C"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -406,6 +408,7 @@
                             app:boxCornerRadiusTopEnd="12dp"
                             app:boxCornerRadiusTopStart="12dp"
                             app:boxStrokeColor="@color/mafia_gold"
+                            app:errorEnabled="true"
                             app:hintTextColor="#9CA3AF">
 
                             <com.google.android.material.textfield.TextInputEditText
@@ -422,10 +425,13 @@
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnJoinClub"
                             android:layout_width="match_parent"
-                            android:layout_height="52dp"
-                            android:layout_marginTop="16dp"
-                            android:text="Войти в сообщество"
+                            android:layout_height="50dp"
+                            android:layout_marginTop="14dp"
+                            android:letterSpacing="0.06"
+                            android:text="Вступить в клуб"
+                            android:textAllCaps="true"
                             android:textColor="#0E0F12"
+                            android:textSize="13sp"
                             android:textStyle="bold"
                             app:backgroundTint="@color/mafia_gold"
                             app:cornerRadius="12dp" />
@@ -444,7 +450,7 @@
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
 
-            <!-- 4. GROUP: ACTIVE CLUB CARD (When member of a club) -->
+            <!-- 4. GROUP: ACTIVE CLUB CARD -->
             <LinearLayout
                 android:id="@+id/groupActiveClubCard"
                 android:layout_width="match_parent"
@@ -456,51 +462,40 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:cardBackgroundColor="#17191F"
-                    app:cardCornerRadius="16dp"
-                    app:strokeColor="#73E5B94C"
+                    app:cardCornerRadius="18dp"
+                    app:strokeColor="#80E5B94C"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:letterSpacing="0.06"
-                            android:text="АКТИВНОЕ СООБЩЕСТВО"
-                            android:textColor="@color/mafia_gold"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
+                        android:padding="18dp">
 
                         <TextView
                             android:id="@+id/tvActiveClubTitle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:text="Синдикат Тёмных Улиц"
-                            android:textColor="#F3F4F6"
-                            android:textSize="17sp"
+                            android:textColor="#F9FAFB"
+                            android:textSize="20sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/tvActiveClubMeta"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="Код: CLUB-39F8 · 1/30 участников · Герб Донов"
-                            android:textColor="#9CA3AF"
-                            android:textSize="12sp" />
+                            android:layout_marginTop="6dp"
+                            android:textColor="@color/mafia_gold"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/tvActiveClubMotto"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:text="«Закрытый круг игроков в Мафию.»"
-                            android:textColor="#C4C4CE"
+                            android:layout_marginTop="10dp"
+                            android:lineSpacingExtra="2dp"
+                            android:textColor="#D1D5DB"
                             android:textSize="13sp" />
 
                         <TextView
@@ -508,28 +503,59 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
-                            android:text="Авто-разбивка: ~1 стол по 12 мест"
-                            android:textColor="@color/mafia_gold"
+                            android:textColor="#9CA3AF"
                             android:textSize="12sp" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="14dp"
+                            android:layout_marginBottom="12dp"
+                            android:background="#262A34" />
 
                         <TextView
                             android:id="@+id/tvScheduledGame"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:textColor="@color/mafia_gold"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
-                            android:background="#0E0F12"
-                            android:padding="10dp"
-                            android:text="Ближайшая игра не назначена"
-                            android:textColor="#34D399"
-                            android:textSize="13sp" />
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnPickDate"
+                                style="@style/Widget.Material3.Button.OutlinedButton"
+                                android:layout_width="0dp"
+                                android:layout_height="46dp"
+                                android:layout_marginEnd="6dp"
+                                android:layout_weight="1"
+                                android:textColor="#F3F4F6"
+                                app:cornerRadius="12dp"
+                                app:strokeColor="#4A4228" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnPickTime"
+                                style="@style/Widget.Material3.Button.OutlinedButton"
+                                android:layout_width="0dp"
+                                android:layout_height="46dp"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="1"
+                                android:textColor="#F3F4F6"
+                                app:cornerRadius="12dp"
+                                app:strokeColor="#4A4228" />
+                        </LinearLayout>
 
                         <com.google.android.material.textfield.TextInputLayout
-                            android:id="@+id/tilEventNote"
                             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
-                            android:hint="Комментарий к сбору"
+                            android:hint="Заметка к встрече"
                             app:boxBackgroundColor="#0E0F12"
                             app:boxCornerRadiusBottomEnd="12dp"
                             app:boxCornerRadiusBottomStart="12dp"
@@ -542,69 +568,38 @@
                                 android:id="@+id/etEventNote"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:maxLength="70"
                                 android:singleLine="true"
                                 android:textColor="#F3F4F6"
                                 android:textSize="14sp" />
                         </com.google.android.material.textfield.TextInputLayout>
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:orientation="horizontal">
-
-                            <com.google.android.material.button.MaterialButton
-                                android:id="@+id/btnPickDate"
-                                style="@style/Widget.Material3.Button.OutlinedButton"
-                                android:layout_width="0dp"
-                                android:layout_height="44dp"
-                                android:layout_marginEnd="6dp"
-                                android:layout_weight="1"
-                                android:text="Дата"
-                                android:textColor="@color/mafia_gold"
-                                app:cornerRadius="10dp"
-                                app:strokeColor="@color/mafia_gold" />
-
-                            <com.google.android.material.button.MaterialButton
-                                android:id="@+id/btnPickTime"
-                                style="@style/Widget.Material3.Button.OutlinedButton"
-                                android:layout_width="0dp"
-                                android:layout_height="44dp"
-                                android:layout_marginStart="6dp"
-                                android:layout_weight="1"
-                                android:text="Время"
-                                android:textColor="@color/mafia_gold"
-                                app:cornerRadius="10dp"
-                                app:strokeColor="@color/mafia_gold" />
-                        </LinearLayout>
-
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnNotifyClubGame"
                             android:layout_width="match_parent"
-                            android:layout_height="46dp"
-                            android:layout_marginTop="10dp"
-                            android:text="Назначить сбор клуба"
+                            android:layout_height="50dp"
+                            android:layout_marginTop="14dp"
+                            android:letterSpacing="0.06"
+                            android:text="Назначить сбор"
                             android:textAllCaps="true"
                             android:textColor="#0E0F12"
-                            android:textSize="12sp"
+                            android:textSize="13sp"
                             android:textStyle="bold"
                             app:backgroundTint="@color/mafia_gold"
                             app:cornerRadius="12dp" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnOpenClubDetails"
-                            style="@style/Widget.Material3.Button.OutlinedButton"
                             android:layout_width="match_parent"
-                            android:layout_height="46dp"
-                            android:layout_marginTop="8dp"
+                            android:layout_height="50dp"
+                            android:layout_marginTop="10dp"
+                            android:letterSpacing="0.06"
                             android:text="Детали сообщества"
                             android:textAllCaps="true"
-                            android:textColor="@color/mafia_gold"
-                            android:textSize="12sp"
+                            android:textColor="#FFFFFF"
+                            android:textSize="13sp"
                             android:textStyle="bold"
-                            app:cornerRadius="12dp"
-                            app:strokeColor="@color/mafia_gold" />
+                            app:backgroundTint="#721C26"
+                            app:cornerRadius="12dp" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnLeaveClub"
@@ -612,10 +607,11 @@
                             android:layout_width="match_parent"
                             android:layout_height="44dp"
                             android:layout_marginTop="6dp"
-                            android:text="Выйти из сообщества"
+                            android:text="Покинуть сообщество"
                             android:textAllCaps="true"
-                            android:textColor="#F87171"
-                            android:textSize="12sp" />
+                            android:textColor="#E05A5A"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>

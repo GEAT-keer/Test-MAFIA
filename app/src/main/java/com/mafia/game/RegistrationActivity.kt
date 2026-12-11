@@ -19,7 +19,7 @@ class RegistrationActivity : AppCompatActivity() {
         if (existingProfile.nickname.isNotBlank()) {
             binding.etNickname.setText(existingProfile.nickname)
         }
-        binding.cbRememberMe.isChecked = existingProfile.isRegistered
+        binding.cbRememberMe.isChecked = ProfileRepository.isRememberMeEnabled(this)
 
         binding.btnLogin.setOnClickListener {
             val nickname = binding.etNickname.text?.toString()?.trim().orEmpty()
@@ -29,15 +29,20 @@ class RegistrationActivity : AppCompatActivity() {
             }
             binding.tilNickname.error = null
 
+            val rememberMe = binding.cbRememberMe.isChecked
+            ProfileRepository.setRememberMeEnabled(this, rememberMe)
+
             val updatedProfile = existingProfile.copy(
                 nickname = nickname,
                 playStyle = existingProfile.playStyle.ifBlank { "Хладнокровный стратег" },
-                isRegistered = binding.cbRememberMe.isChecked
+                isRegistered = true
             )
             ProfileRepository.saveProfile(this, updatedProfile)
 
             val intent = Intent(this, MainActivity::class.java).apply {
                 putExtra(EXTRA_REGISTERED_NICKNAME, nickname)
+                putExtra(EXTRA_REMEMBER_ME, rememberMe)
+                putExtra(EXTRA_FROM_REGISTRATION, true)
             }
             startActivity(intent)
             finish()
@@ -46,5 +51,7 @@ class RegistrationActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_REGISTERED_NICKNAME = "extra_registered_nickname"
+        const val EXTRA_REMEMBER_ME = "extra_remember_me"
+        const val EXTRA_FROM_REGISTRATION = "extra_from_registration"
     }
 }
